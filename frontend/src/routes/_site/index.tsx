@@ -94,7 +94,6 @@ function Home() {
   return (
     <>
       <Hero departmentCount={departments.length} />
-      <Departments departments={departments} />
       {doctors.length > 0 ? (
         <section
           aria-labelledby="home-doctors"
@@ -122,6 +121,7 @@ function Home() {
           </Container>
         </section>
       ) : null}
+      <Departments departments={departments} />
       <Cover />
       <Facilities />
       <Closing

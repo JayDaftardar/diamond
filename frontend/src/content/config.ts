@@ -20,14 +20,19 @@ export interface PhoneNumber {
 }
 
 function phone(display: string): PhoneNumber {
-  // 0231-2667044 -> +91 231 2667044 (drop the trunk 0, keep digits only)
-  const digits = display.replace(/\D/g, '').replace(/^0/, '')
-  // A word joiner (U+2060) after the hyphen stops a number breaking across two lines.
-  return { display: display.replace('-', '-\u2060'), href: `tel:+91${digits}` }
+  // 0231-2667044 -> +91 231 2667044 (drop the +91 or trunk 0, keep digits only)
+  const digits = display.replace(/^(\+91|0)/, '').replace(/\D/g, '')
+  return {
+    // A word joiner (U+2060) after the hyphen, or a no-break space (U+00A0) after +91,
+    // stops a number breaking across two lines.
+    display: display.replace('-', '-\u2060').replace(' ', '\u00a0'),
+    href: `tel:+91${digits}`,
+  }
 }
 
 /** The first number is the emergency line shown on every page. */
 export const PHONES: readonly PhoneNumber[] = [
+  phone('+91 8432800828'),
   phone('0231-2667044'),
   phone('0231-2667045'),
   phone('0231-2667046'),

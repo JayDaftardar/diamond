@@ -143,8 +143,9 @@ export function DoctorCard({
 }
 
 /**
- * Doctors in one row that scrolls sideways: swipe on phones, arrow buttons on larger
- * screens. Cards stay full size instead of squeezing into narrow columns.
+ * Doctors on the home page. Tablets and up: rows of three, with a shorter last row centred
+ * (five doctors show as 3 + 2). Phones: one row that scrolls sideways, so cards stay full
+ * size instead of squeezing into narrow columns.
  */
 export function DoctorRow({
   doctors,
@@ -194,12 +195,12 @@ export function DoctorRow({
         ref={list}
         id="doctor-row"
         aria-labelledby={labelledBy}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] list-none gap-6 overflow-x-auto px-4 pt-2 pb-6 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:scroll-px-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 [scrollbar-width:none] list-none gap-6 overflow-x-auto px-4 pt-2 pb-6 sm:-mx-6 sm:scroll-px-6 sm:px-6 md:flex-wrap md:justify-center md:overflow-visible lg:mx-0 lg:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {doctors.map((doctor, index) => (
           <li
             key={doctor.slug}
-            className="w-[78%] shrink-0 snap-start sm:w-[calc((100%-3rem)/2.4)] md:w-[calc((100%-3rem)/2.6)] lg:w-[calc((100%-4.5rem)/4)]"
+            className="w-[78%] shrink-0 snap-start sm:w-[calc((100%-3rem)/2.4)] md:w-[calc((100%-3rem)/3)]"
             data-rise=""
             style={{ '--i': Math.min(index, 4) } as React.CSSProperties}
           >
@@ -208,7 +209,7 @@ export function DoctorRow({
         ))}
       </ul>
       {edges.start && edges.end ? null : (
-        <div className="mt-2 hidden justify-end gap-3 sm:flex">
+        <div className="mt-2 hidden justify-end gap-3 sm:flex md:hidden">
           <button
             type="button"
             className={arrow}

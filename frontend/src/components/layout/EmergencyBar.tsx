@@ -8,7 +8,7 @@ import { fmt, m } from '#/lib/i18n'
  * Sticky red bar at the bottom of phone/tablet screens, in thumb reach, on every page.
  * Hidden on desktop, where the header carries the emergency button instead.
  *
- * When the footer (which lists all three numbers) comes into view, the bar slides away
+ * When the footer (which lists all the numbers) comes into view, the bar slides away
  * so it never covers the footer's content.
  */
 export function EmergencyBar() {

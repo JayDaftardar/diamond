@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { Phone } from 'lucide-react'
 import { Container } from '#/components/ui/Section'
 import { PHONES } from '#/content/config'
@@ -5,7 +6,8 @@ import { m } from '#/lib/i18n'
 
 /**
  * Thin red strip above the header on every page: the emergency numbers first, then the
- * hospital's standing facts. Phones show the main number only.
+ * hospital's standing facts. Phones show the main number only, and small laptops leave out the
+ * last number, which would run into the facts.
  */
 export function UtilityStrip() {
   return (
@@ -18,11 +20,12 @@ export function UtilityStrip() {
             <a
               key={phone.href}
               href={phone.href}
-              className={
+              className={clsx(
                 index === 0
                   ? 'py-1 tabular-nums underline-offset-4 hover:underline'
-                  : 'hidden py-1 tabular-nums underline-offset-4 before:mr-2 before:text-white/60 before:content-["/"] hover:underline sm:inline'
-              }
+                  : 'hidden py-1 tabular-nums underline-offset-4 before:mr-2 before:text-white/60 before:content-["/"] hover:underline sm:inline',
+                index === 3 && 'lg:max-xl:hidden',
+              )}
             >
               {phone.display}
             </a>
